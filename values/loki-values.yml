@@ -25,3 +25,8 @@ read:
   replicas: 0
 white:
   replicas: 0
+
+chunksCache:
+  enabled: false
+resultsCache:
+  enabled: false
