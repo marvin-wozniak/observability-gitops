@@ -1,6 +1,11 @@
 grafana:
   adminPassword: admin
   additionaDataSources:
+    - name: prometheus
+      type: prometheus
+      url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+      access: proxy
+      isDefault: true
     - name: loki
       type: loki
       url: http://loki:3100
