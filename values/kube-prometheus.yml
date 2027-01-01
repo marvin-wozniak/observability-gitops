@@ -28,3 +28,9 @@ kubeScheduler:
   enabled: false
 kubeProxy:
   enabled: false
+
+prometheusOperator:
+  livenessProbe:
+    enabled: false
+  readinessProbe:
+    enabled: false 
