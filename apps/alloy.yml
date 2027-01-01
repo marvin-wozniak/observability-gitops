@@ -11,7 +11,7 @@ spec:
       targetRevision: "*"
       helm:
         valueFiles:
-          - $values/value/alloy-values.yml
+          - $values/values/alloy-values.yml
     - repoURL: https://github.com/marvin-wozniak/observability-gitops.git
       targetRevision: main
       ref: values
