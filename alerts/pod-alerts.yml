@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: custom-pod-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec: 
+  groups:
+    - name: pod-health
+      rules:
+        - alert: PodCrashLooping
+          expr: rate(kube_pod_container_status_restarts_total{namespace="monitoring"}[5m]) > 0
+          for: 2m
+          labels:
+            serverity: warning
+          annotations: 
+            summary: "Le pod {{ $labels.pod }} redémarre en boucle"
+            description: "Le conteneur {{ labels.container }} dans {{ labels.namespace }} a redémarré récemment. "
