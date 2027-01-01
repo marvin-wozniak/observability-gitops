@@ -11,6 +11,14 @@ grafana:
       url: http://loki.monitoring.svc.cluster.local:3100
       access: proxy 
       isDefault: false
+  livenessProbe: 
+    initialDelaySeconds: 180
+    timeoutSeconds: 10
+    failureThreshold: 10
+  readinessProbe:
+    initialDelaySeconds: 60
+    timeoutSeconds: 10
+    failureThreshold: 10
 
 prometheus:
   prometheusSpec:
